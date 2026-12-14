@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صدفة — دردشة مجهولة مع غرباء من كل العالم</title>
+<meta name="description" content="Sodfa: anonymous chat with real strangers worldwide. No sign-up. Chats are deleted the moment they end. 18+">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23b45309'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23fff7e6' font-family='sans-serif' font-weight='bold'%3E%D8%B5%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff8ec;--card:#fffdf7;--ink:#3d2c17;--muted:#8a7355;--brand:#b45309;--brand2:#d97706;--gold:#c9a227;--line:#f0e2c8;--ok:#15803d;--bad:#b91c1c;--shadow:0 10px 30px rgba(120,72,20,.12);--r:20px}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#ffe9c4,transparent),radial-gradient(700px 500px at 0% 110%,#ffe3d3,transparent),var(--bg);color:var(--ink);min-height:100dvh}
+button{font:inherit;cursor:pointer}input,select{font:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;padding:10px 2px}
+.logo{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,var(--brand2),var(--brand));color:#fff7e6;display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:var(--shadow)}
+.brand h1{margin:0;font-size:26px;line-height:1}.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;box-shadow:0 2px 8px rgba(120,72,20,.06)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(21,128,61,.15)}
+select.lang{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-top:14px}
+.hero{text-align:center;padding:28px 20px}
+.hero h2{margin:6px 0 8px;font-size:clamp(24px,5vw,36px)}
+.hero p{color:var(--muted);margin:0 auto 18px;max-width:520px;line-height:1.7}
+.bigbtn{background:linear-gradient(145deg,var(--brand2),var(--brand));color:#fff;border:0;border-radius:999px;padding:16px 42px;font-size:19px;font-weight:800;box-shadow:0 12px 24px rgba(180,83,9,.35);transition:transform .15s}
+.bigbtn:hover{transform:translateY(-2px)} .bigbtn:active{transform:scale(.98)}
+.note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7}
+.profile-card{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.profile-card:hover{border-color:var(--brand2)}
+.avatar{width:62px;height:62px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:28px;color:#fff;background:linear-gradient(145deg,#d97706,#92400e);overflow:hidden;position:relative}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.frame-gold{box-shadow:0 0 0 3px var(--gold),0 0 0 6px #f6e27a}
+.avatar.frame-violet{box-shadow:0 0 0 3px #7c3aed}.avatar.frame-teal{box-shadow:0 0 0 3px #0d9488}.avatar.frame-rose{box-shadow:0 0 0 3px #e11d48}
+.pc-name{font-weight:800;font-size:18px}.pc-sub{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.6}
+.vipbadge{background:linear-gradient(145deg,#e7c65a,#b8860b);color:#3a2a00;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;vertical-align:middle}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:700}
+.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.locked{position:relative;opacity:.92}.locktag{position:absolute;inset-inline-end:10px;top:34px;background:#3d2c17;color:#f6e27a;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;pointer-events:none}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 20px;font-weight:700}
+.btn.primary{background:linear-gradient(145deg,var(--brand2),var(--brand));color:#fff;border:0}
+.btn.gold{background:linear-gradient(145deg,#e7c65a,#b8860b);color:#3a2a00;border:0}
+.btn.danger{color:var(--bad)} .btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.adslot{margin-top:14px;border:1.5px dashed #e3cf9f;border-radius:var(--r);padding:18px;text-align:center;color:var(--muted);background:rgba(255,253,247,.6);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px;line-height:1.9}
+footer button{background:none;border:0;color:var(--brand);text-decoration:underline;padding:0}
+.modal{position:fixed;inset:0;background:rgba(61,44,23,.55);display:none;place-items:end center;z-index:50;padding:0}
+.modal.open{display:grid}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:22px;box-shadow:var(--shadow)}
+@media(min-width:640px){.modal{place-items:center;padding:18px}.sheet{border-radius:24px}}
+.sheet h3{margin:0 0 6px;font-size:22px}.sheet .sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 14px}
+.avatars{display:flex;gap:10px;flex-wrap:wrap}
+.avbtn{width:52px;height:52px;border-radius:50%;border:3px solid transparent;color:#fff;font-size:23px;display:grid;place-items:center}
+.avbtn.sel{border-color:var(--brand)}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.switch small{display:block;color:var(--muted);margin-top:2px;line-height:1.5}
+.tgl{width:54px;height:30px;border-radius:999px;border:0;background:#e7dcc4;position:relative;flex:0 0 auto;transition:background .2s}
+.tgl::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .2s}
+.tgl.on{background:var(--ok)} .tgl.on::after{transform:translateX(-24px)} [dir=ltr] .tgl.on::after{transform:translateX(24px)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.plan{border:2px solid var(--line);border-radius:18px;padding:16px;text-align:center;background:var(--card)}
+.plan.hot{border-color:var(--gold);background:linear-gradient(180deg,#fff6d8,#fffdf7)}
+.plan .price{font-size:30px;font-weight:900}.plan .per{color:var(--muted);font-size:13px}
+.save{background:var(--ok);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.perks{line-height:2;font-size:14.5px;padding-inline-start:20px;margin:8px 0}
+#chatView,#waitView{display:none}
+.chathead{display:flex;align-items:center;gap:12px}
+.chathead .avatar{width:50px;height:50px;font-size:22px}
+.msgs{height:min(52dvh,480px);overflow:auto;padding:16px 4px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:78%;padding:10px 14px;border-radius:18px;line-height:1.6;word-break:break-word;white-space:pre-wrap}
+.bubble.me{align-self:flex-end;background:linear-gradient(145deg,var(--brand2),var(--brand));color:#fff;border-end-end-radius:6px}
+[dir=rtl] .bubble.me{align-self:flex-start;border-end-end-radius:18px;border-end-start-radius:6px}
+.bubble.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-end-start-radius:6px}
+[dir=rtl] .bubble.them{align-self:flex-end;border-end-start-radius:18px;border-end-end-radius:6px}
+.sys{align-self:center;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.7}
+.composer{display:flex;gap:8px}.composer input{flex:1;padding:13px 16px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.typing{color:var(--muted);font-size:13px;min-height:20px;padding:0 6px}
+.pulse{width:96px;height:96px;margin:18px auto;border-radius:50%;background:radial-gradient(circle,#f6e27a,#d97706);display:grid;place-items:center;color:#fff;font-size:40px;font-weight:900;animation:p 1.4s ease-in-out infinite}
+@keyframes p{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:fit-content;max-width:90vw;background:#3d2c17;color:#fff7e6;padding:12px 20px;border-radius:999px;z-index:99;display:none;box-shadow:var(--shadow);font-size:14px}
+.age{text-align:center}.age .big{font-size:54px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px}.chip.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap" id="homeView">
+  <header>
+    <div class="logo">ص</div>
+    <div class="brand"><h1 data-i="brand">صدفة</h1><p data-i="tagline">احكِ مع غريب من أي مكان بالعالم</p></div>
+    <div class="spacer"></div>
+    <span class="pill"><span class="dot"></span><span id="onlineCount">—</span>&nbsp;<span data-i="online">متصل الآن</span></span>
+    <select class="lang" id="uiLang" aria-label="Language">
+      <option value="ar">العربية</option><option value="en">English</option><option value="tr">Türkçe</option>
+      <option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option>
+    </select>
+  </header>
+
+  <section class="card hero">
+    <div style="font-size:44px">💬</div>
+    <h2 data-i="heroTitle">شخص غريب، محادثة واحدة، وبتختفي</h2>
+    <p data-i="heroText">بدون تسجيل وبدون حساب. اكبس الزر وبتتصل فوراً بشخص حقيقي من أي بلد. المحادثة تُحذف فور انتهائها ولا تُحفظ أبداً.</p>
+    <button class="bigbtn" id="startBtn" data-i="start">ابدأ الدردشة الآن</button>
+    <div class="note" id="queueNote"></div>
+  </section>
+
+  <button class="profile-card" id="profileCard" type="button">
+    <span class="avatar" id="pcAvatar">★</span>
+    <span style="flex:1">
+      <span class="pc-name" id="pcName">—</span> <span id="pcVip"></span>
+      <span class="pc-sub" id="pcSub" style="display:block"></span>
+    </span>
+    <span style="color:var(--brand);font-weight:800" data-i="editProfile">الملف الشخصي ›</span>
+  </button>
+
+  <section class="card">
+    <div class="grid">
+      <div class="field"><label data-i="matchLang">لغة المحادثة المفضلة</label>
+        <select id="matchLang"></select></div>
+      <div class="field locked" id="countryField"><label data-i="countryChoice">اختيار بلد الغريب (VIP)</label>
+        <select id="filterCountry"></select><span class="locktag" id="countryLock">VIP 🔒</span></div>
+      <div class="field locked" id="genderField"><label data-i="genderChoice">اختيار جنس الغريب (VIP)</label>
+        <select id="filterGender"><option value="" data-i="any">أيّاً كان</option><option value="male" data-i="male">ذكر</option><option value="female" data-i="female">أنثى</option></select>
+        <span class="locktag" id="genderLock">VIP 🔒</span></div>
+      <div class="field locked" id="roomField"><label data-i="room">غرفة VIP</label>
+        <select id="filterRoom"><option value="" data-i="globalPool">المسبح العالمي</option><option value="vip-general">VIP General</option><option value="vip-arabic">VIP عربي</option><option value="vip-europe">VIP Europe</option></select>
+        <span class="locktag" id="roomLock">VIP 🔒</span></div>
+    </div>
+    <div class="switch" id="strictRow" style="display:none">
+      <div><b data-i="strict">انتظار البلد/الجنس المختار فقط</b><small data-i="strictHint">بدون هذا الخيار المطابقة فورية مع أي شخص متاح. معه قد تنتظر، ويتوسّع البحث تلقائياً بعد 30 ثانية.</small></div>
+      <button class="tgl" id="strictTgl" type="button" aria-label="strict"></button>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn gold" id="vipBtn" type="button">⭐ <span data-i="getVip">احصل على VIP</span> — $4.99</button>
+      <button class="btn" id="accountBtn" type="button">👤 <span data-i="account">حساب اختياري</span></button>
+      <span class="note" id="vipStatus" style="margin:0"></span>
+    </div>
+  </section>
+
+  <div class="adslot" id="adSlot"><span data-i="ad">مساحة إعلانية</span></div>
+
+  <section class="card" id="contactCard">
+    <h3 style="margin:0 0 6px" data-i="contactUs">تواصل معنا / اشترك VIP</h3>
+    <p class="sub" style="color:var(--muted);line-height:1.8;margin:0 0 12px" data-i="contactText"></p>
+    <div class="row contactBtns"></div>
+  </section>
+
+  <footer>
+    <span data-i="footNote">ناس حقيقيون فقط · بدون تسجيل · المحادثة تُحذف فور انتهائها · 18+</span><br>
+    <button id="termsBtn" type="button" data-i="terms">الشروط والخصوصية</button>
+  </footer>
+</div>
+
+<div class="wrap" id="waitView">
+  <section class="card hero">
+    <div class="pulse">ص</div>
+    <h2 data-i="waiting">عم ندوّر على شخص…</h2>
+    <p><span id="waitSecs">0</span>s · <span id="waitOnline">—</span> <span data-i="online">متصل الآن</span></p>
+    <p class="note" id="waitHint"></p>
+    <button class="btn" id="cancelWait" type="button" data-i="cancel">إلغاء</button>
+  </section>
+</div>
+
+<div class="wrap" id="chatView">
+  <section class="card">
+    <div class="chathead">
+      <span class="avatar" id="partnerAvatar">★</span>
+      <div style="flex:1;min-width:0">
+        <div class="pc-name" id="partnerName">—</div>
+        <div class="pc-sub" id="partnerSub"></div>
+      </div>
+      <button class="btn" id="reportBtn" type="button">⚑ <span data-i="report">إبلاغ</span></button>
+      <button class="btn danger" id="blockBtn" type="button">⛔ <span data-i="block">حظر</span></button>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="typing" id="typing"></div>
+    <div class="composer">
+      <button class="btn primary" id="nextBtn" type="button" data-i="next">التالي ⏭</button>
+      <input id="msgInput" maxlength="1000" autocomplete="off">
+      <button class="btn primary" id="sendBtn" type="button" data-i="send">إرسال</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="leaveBtn" type="button" data-i="leave">إنهاء والخروج</button>
+      <button class="btn gold" id="rematchBtn" type="button" style="display:none">⭐ <span data-i="rematch">إعادة المطابقة مع نفس الشخص</span></button>
+      <span class="note" style="margin:0" data-i="deletedNote">المحادثة تُحذف فور انتهائها ولا تُحفظ.</span>
+    </div>
+  </section>
+</div>
+
+<!-- 18+ gate -->
+<div class="modal" id="ageModal"><div class="sheet age">
+  <div class="big">🔞</div><h3 data-i="ageTitle">هذا الموقع للبالغين فقط</h3>
+  <p class="sub" data-i="ageText">الدردشة مع غرباء مخصصة لمن عمرهم 18 سنة فأكثر. بالدخول أنت تؤكد عمرك وتوافق على الشروط: لا إساءة، لا محتوى غير قانوني، ولا مشاركة معلومات شخصية.</p>
+  <button class="bigbtn" id="ageYes" type="button" data-i="ageYes">عمري 18+، ادخل</button>
+</div></div>
+
+<!-- Profile -->
+<div class="modal" id="profileModal"><div class="sheet">
+  <h3 data-i="profile">الملف الشخصي</h3>
+  <p class="sub" data-i="saveNote">يُحفظ اسمك وإعداداتك على جهازك فقط — بدون حساب، وبدون ما تعيد كتابتها كل مرة.</p>
+  <div class="row" style="margin-bottom:14px">
+    <span class="avatar" id="pfAvatar">★</span>
+    <div><div class="pc-name" id="pfPreviewName">—</div><div class="pc-sub" id="pfPreviewSub"></div></div>
+  </div>
+  <div class="grid">
+    <div class="field"><label data-i="nickname">الاسم المستعار</label><input id="pfName" maxlength="24"></div>
+    <div class="field"><label data-i="myGender">جنسي</label>
+      <select id="pfGender"><option value="" data-i="unspecified">غير محدد</option><option value="male" data-i="male">ذكر</option><option value="female" data-i="female">أنثى</option></select></div>
+    <div class="field"><label data-i="myCountry">بلدي</label>
+      <select id="pfCountry" required></select></div>
+  </div>
+  <div class="field" style="margin-top:14px"><label data-i="avatar">الأفاتار</label><div class="avatars" id="avatarRow"></div></div>
+  <div class="field" style="margin-top:14px"><label data-i="interests">الاهتمامات</label><div class="chips" id="interestRow"></div></div>
+
+  <div class="switch"><div><b data-i="hideId">إخفاء الشخصية</b><small data-i="hideIdHint">يظهر للغريب كـ«غريب» بدون اسم أو صورة. البلد يبقى ظاهراً عادياً.</small></div>
+    <button class="tgl" id="hideIdTgl" type="button"></button></div>
+  <div class="switch"><div><b data-i="showId">إظهار الشخصية</b><small data-i="showIdHint">يظهر اسمك وأفاتارك واهتماماتك للغريب.</small></div>
+    <button class="tgl on" id="showIdTgl" type="button"></button></div>
+
+  <div id="vipProfileExtras">
+    <div class="switch"><div><b>⭐ <span data-i="hideCountry">إخفاء بلدي</span> (VIP)</b><small data-i="hideCountryHint">حتى لو شخصيتك ظاهرة، بلدك ما بيبين.</small></div>
+      <button class="tgl" id="hideCountryTgl" type="button"></button></div>
+    <div class="grid" style="margin-top:12px">
+      <div class="field"><label>⭐ <span data-i="photo">صورة الملف الشخصي</span> (VIP)</label>
+        <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+        <button class="btn" id="photoRemove" type="button" style="margin-top:8px" data-i="removePhoto">إزالة الصورة</button></div>
+      <div class="field"><label>⭐ <span data-i="frame">إطار الصورة</span> (VIP)</label>
+        <select id="pfFrame"><option value="" data-i="none">بدون</option><option value="gold">Gold</option><option value="violet">Violet</option><option value="teal">Teal</option><option value="rose">Rose</option></select>
+        <label style="margin-top:10px">⭐ <span data-i="nameColor">لون الاسم</span> (VIP)</label>
+        <input type="color" id="pfColor" value="#b45309" style="height:44px;padding:4px"></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:18px">
+    <button class="btn primary" id="profileSave" type="button" data-i="save">حفظ</button>
+    <button class="btn" data-close type="button" data-i="close">إغلاق</button>
+  </div>
+</div></div>
+
+<!-- VIP -->
+<div class="modal" id="vipModal"><div class="sheet">
+  <h3>⭐ VIP</h3><p class="sub" data-i="vipSub">اختر بلد الغريب بنفسك، وميزات أكثر.</p>
+  <div class="plans">
+    <div class="plan"><div class="price">$4.99</div><div class="per" data-i="perMonth">بالشهر</div></div>
+    <div class="plan hot"><span class="save" data-i="save17">وفّر 17%</span><div class="price">$49.99</div><div class="per" data-i="perYear">بالسنة</div></div>
+  </div>
+  <ul class="perks" id="perkList"></ul>
+  <p class="sub" data-i="payNote">الدفع: داخل سوريا سيرياتيل كاش / شام كاش، وخارج سوريا USDT عبر Binance. بعد تأكيد وصول الدفع بتصلك كود تفعيل — الصقه هون:</p>
+  <div class="row">
+    <input id="vipCode" style="flex:1;padding:12px;border:1px solid var(--line);border-radius:14px" data-i-ph="codePh" placeholder="كود التفعيل">
+    <button class="btn gold" id="redeemBtn" type="button" data-i="activate">تفعيل VIP</button>
+  </div>
+  <h3 style="margin:20px 0 6px;font-size:18px" data-i="contactUs">تواصل معنا / اشترك VIP</h3>
+  <p class="sub" data-i="contactText"></p>
+  <div class="row contactBtns"></div>
+  <div class="row" style="margin-top:16px"><button class="btn" data-close type="button" data-i="close">إغلاق</button></div>
+</div></div>
+
+<!-- Account (optional, VIP persistence only) -->
+<div class="modal" id="accountModal"><div class="sheet">
+  <h3>👤 <span data-i="account">حساب اختياري</span></h3>
+  <p class="sub" data-i="accountHint"></p>
+  <p class="sub" id="accountStatus"></p>
+  <div class="grid">
+    <div class="field"><label data-i="username">اسم المستخدم</label><input id="accUser" maxlength="24" autocomplete="username"></div>
+    <div class="field"><label data-i="password">كلمة السر</label><input id="accPass" type="password" maxlength="128" autocomplete="current-password"></div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <button class="btn primary" id="loginBtn" type="button" data-i="login">تسجيل دخول</button>
+    <button class="btn" id="registerBtn" type="button" data-i="register">إنشاء حساب</button>
+    <button class="btn danger" id="logoutBtn" type="button" data-i="logout" style="display:none">تسجيل خروج</button>
+    <button class="btn" data-close type="button" data-i="close">إغلاق</button>
+  </div>
+</div></div>
+
+<!-- Terms -->
+<div class="modal" id="termsModal"><div class="sheet">
+  <h3 data-i="terms">الشروط والخصوصية</h3>
+  <div class="sub" id="termsBody" style="white-space:pre-wrap"></div>
+  <button class="btn primary" data-close type="button" data-i="close">إغلاق</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const MATCH_LANGS=[['ar','العربية'],['en','English'],['tr','Türkçe'],['de','Deutsch'],['fr','Français'],['es','Español'],['ru','Русский'],['pt','Português'],['it','Italiano'],['nl','Nederlands'],['pl','Polski'],['uk','Українська'],['fa','فارسی'],['ur','اردو'],['hi','हिन्दी'],['id','Bahasa Indonesia'],['ja','日本語'],['ko','한국어'],['zh','中文'],['sv','Svenska'],['el','Ελληνικά'],['ro','Română']];
+const COUNTRY_CODES='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI KH CM CA CV CF TD CL CN CO KM CG CR HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SZ SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ');
+const AVATARS={star:['★','#d97706'],moon:['☾','#6d28d9'],wave:['≈','#0369a1'],leaf:['❧','#15803d'],flame:['♨','#dc2626'],gem:['◆','#0d9488'],cat:['♞','#374151'],bird:['✈','#b45309']};
+const INTERESTS=['music','sport','movies','games','travel','food','books','tech','art','nature'];
+const I={
+ar:{brand:'صدفة',tagline:'احكِ مع غريب من أي مكان بالعالم',online:'متصل الآن',heroTitle:'شخص غريب، محادثة واحدة، وبتختفي',heroText:'بدون تسجيل وبدون حساب. اكبس الزر وبتتصل فوراً بشخص حقيقي من أي بلد. المحادثة تُحذف فور انتهائها ولا تُحفظ أبداً.',start:'ابدأ الدردشة الآن',editProfile:'الملف الشخصي ›',matchLang:'لغة المحادثة المفضلة',countryChoice:'اختيار بلد الغريب (VIP)',genderChoice:'اختيار جنس الغريب (VIP)',room:'غرفة VIP',any:'أيّاً كان',male:'ذكر',female:'أنثى',globalPool:'المسبح العالمي',strict:'انتظار البلد/الجنس المختار فقط',strictHint:'بدون هذا الخيار المطابقة فورية مع أي شخص متاح. معه قد تنتظر، ويتوسّع البحث تلقائياً بعد 30 ثانية.',getVip:'احصل على VIP',ad:'مساحة إعلانية',footNote:'ناس حقيقيون فقط · بدون تسجيل · المحادثة تُحذف فور انتهائها · 18+',terms:'الشروط والخصوصية',waiting:'عم ندوّر على شخص…',cancel:'إلغاء',report:'إبلاغ',block:'حظر',next:'التالي ⏭',send:'إرسال',leave:'إنهاء والخروج',rematch:'إعادة المطابقة مع نفس الشخص',deletedNote:'المحادثة تُحذف فور انتهائها ولا تُحفظ.',ageTitle:'هذا الموقع للبالغين فقط',ageText:'الدردشة مع غرباء مخصصة لمن عمرهم 18 سنة فأكثر. بالدخول أنت تؤكد عمرك وتوافق على الشروط: لا إساءة، لا محتوى غير قانوني، ولا مشاركة معلومات شخصية.',ageYes:'عمري 18+، ادخل',profile:'الملف الشخصي',saveNote:'يُحفظ اسمك وإعداداتك على جهازك فقط — بدون حساب، وبدون ما تعيد كتابتها كل مرة.',nickname:'الاسم المستعار',myGender:'جنسي',unspecified:'غير محدد',avatar:'الأفاتار',interests:'الاهتمامات',hideId:'إخفاء الشخصية',hideIdHint:'يظهر للغريب كـ«غريب» بدون اسم أو صورة. البلد يبقى ظاهراً عادياً.',showId:'إظهار الشخصية',showIdHint:'يظهر اسمك وأفاتارك واهتماماتك للغريب.',hideCountry:'إخفاء بلدي',hideCountryHint:'حتى لو شخصيتك ظاهرة، بلدك ما بيبين.',photo:'صورة الملف الشخصي',removePhoto:'إزالة الصورة',frame:'إطار الصورة',nameColor:'لون الاسم',none:'بدون',save:'حفظ',close:'إغلاق',vipSub:'اختر بلد الغريب بنفسك، وميزات أكثر.',perMonth:'بالشهر',perYear:'بالسنة',save17:'وفّر 17%',payNote:'الدفع: داخل سوريا سيرياتيل كاش / شام كاش، وخارج سوريا USDT عبر Binance. بعد تأكيد وصول الدفع بتصلك كود تفعيل — الصقه هون:',codePh:'كود التفعيل',activate:'تفعيل VIP',stranger:'غريب',from:'من',countryHidden:'البلد مخفي',myCountry:'بلدي',yourCountry:'بلدك',saved:'انحفظ على جهازك ✓',vipActive:'VIP مفعّل حتى',vipOnly:'هذه ميزة VIP ⭐',typing:'عم يكتب…',connected:'اتصلت بشخص حقيقي. قول مرحبا 👋',ended:'انتهت المحادثة وانحذفت فوراً.',widened:'وسّعنا البحث عالمياً حتى ما تنتظر.',rate:'خفف شوي، رسائل كتيرة بسرعة.',placeholder:'اكتب رسالتك…',waitingHint:'المطابقة فورية أول ما يدخل أي شخص. خليك هون.',queue:'بالانتظار الآن',blockedDone:'انحظر. ما رح تقابلو مرة تانية.',reportedDone:'وصل البلاغ. شكراً.',rematchSent:'بعتنا طلب إعادة المطابقة…',rematchInvite:'بدو يحكي معك مرة تانية. قبول؟',perks:['اختيار بلد الغريب بنفسك — بيجيك ناس منو','اختيار جنس الغريب','مطابقة ذات أولوية وأسرع','شارة VIP ذهبية واسم ملوّن وإطارات صورة','صورة على ملفك الشخصي','إعادة المطابقة مع نفس الشخص','إخفاء بلدك حتى لو شخصيتك ظاهرة','غرف دردشة VIP فقط','بدون إعلانات'],account:'حساب اختياري',accountHint:'الدخول كضيف فوري بدون حساب. الحساب بس حتى يضل VIP معك على كل أجهزتك.',username:'اسم المستخدم (إنجليزي وأرقام)',password:'كلمة السر',login:'تسجيل دخول',register:'إنشاء حساب',logout:'تسجيل خروج',loggedInAs:'مسجّل كـ',contactUs:'تواصل معنا / اشترك VIP',contactText:'بدك VIP أو عندك سؤال؟ تواصل معنا: ادفع سيرياتيل كاش / شام كاش داخل سوريا أو USDT خارجها، ابعت إثبات الدفع، وبيوصلك كود التفعيل.',whatsapp:'واتساب',telegram:'تيليغرام',facebookPage:'صفحة فيسبوك «مسلسلات بالعربي»',termsBody:'18+ فقط.\n\n• لا تسجيل: تدخل فوراً، واسمك وإعداداتك تُحفظ على جهازك فقط.\n• المحادثة تُرحَّل مباشرة ولا تُحفظ على الخادم، وتُحذف من شاشتك فور انتهائها. عند الإبلاغ نحتفظ بعدّاد بلاغات فقط، بدون نص الرسائل.\n• بلدك يُستنتج من عنوان الاتصال (IP) ويُعرض للطرف الآخر كاسم بلد وعلم فقط — لا يُعرض الـIP نفسه أبداً. إخفاء البلد ميزة VIP.\n• ممنوع: الإساءة، التحرش، المحتوى غير القانوني، طلب معلومات شخصية، والروابط الاحتيالية. استخدم الإبلاغ والحظر.\n• لا إرسال صور داخل المحادثة في هذه النسخة.\n• VIP يُفعَّل بكود بعد تأكيد الدفع يدوياً (سيرياتيل/شام كاش داخل سوريا، USDT خارجها).'},
+en:{brand:'Sodfa',tagline:'Chat with a stranger anywhere in the world',online:'online now',heroTitle:'One stranger, one chat, then it vanishes',heroText:'No sign-up, no account. Tap the button and connect instantly with a real person from any country. The chat is deleted the moment it ends and never stored.',start:'Start chatting now',editProfile:'Profile ›',matchLang:'Preferred chat language',countryChoice:"Choose stranger's country (VIP)",genderChoice:"Choose stranger's gender (VIP)",room:'VIP room',any:'Anyone',male:'Male',female:'Female',globalPool:'Global pool',strict:'Wait only for my chosen country/gender',strictHint:'Off: instant match with anyone available. On: you may wait; search widens automatically after 30 seconds.',getVip:'Get VIP',ad:'Ad space',footNote:'Real people only · No sign-up · Chats deleted on end · 18+',terms:'Terms & privacy',waiting:'Looking for someone…',cancel:'Cancel',report:'Report',block:'Block',next:'Next ⏭',send:'Send',leave:'End & leave',rematch:'Rematch with same person',deletedNote:'This chat is deleted the moment it ends.',ageTitle:'Adults only',ageText:'Stranger chat is for people aged 18+. By entering you confirm your age and accept the rules: no abuse, no illegal content, no sharing personal info.',ageYes:"I'm 18+, enter",profile:'Profile',saveNote:'Your name and settings are saved on your device only — no account, no re-typing.',nickname:'Nickname',myGender:'My gender',unspecified:'Unspecified',avatar:'Avatar',interests:'Interests',hideId:'Hide identity',hideIdHint:'Strangers see “Stranger” with no name or photo. Country still shows normally.',showId:'Show identity',showIdHint:'Strangers see your name, avatar and interests.',hideCountry:'Hide my country',hideCountryHint:'Even with identity shown, your country stays hidden.',photo:'Profile photo',removePhoto:'Remove photo',frame:'Photo frame',nameColor:'Name color',none:'None',save:'Save',close:'Close',vipSub:"Choose your stranger's country, and more.",perMonth:'per month',perYear:'per year',save17:'Save 17%',payNote:'Payment: Syriatel/Sham Cash inside Syria, USDT via Binance outside. After payment is confirmed you receive an activation code — paste it here:',codePh:'Activation code',activate:'Activate VIP',stranger:'Stranger',from:'from',countryHidden:'Country hidden',myCountry:'My country',yourCountry:'Your country',saved:'Saved on your device ✓',vipActive:'VIP active until',vipOnly:'This is a VIP feature ⭐',typing:'typing…',connected:'Connected with a real person. Say hi 👋',ended:'Chat ended and was deleted immediately.',widened:'We widened the search worldwide so you do not wait.',rate:'Slow down — too many messages.',placeholder:'Type your message…',waitingHint:'You will match instantly the moment anyone enters. Stay here.',queue:'waiting now',blockedDone:'Blocked. You will not meet them again.',reportedDone:'Report received. Thank you.',rematchSent:'Rematch request sent…',rematchInvite:'wants to chat again. Accept?',perks:["Choose the stranger's country — meet people from there","Choose the stranger's gender",'Priority, faster matching','Gold VIP badge, colored name, photo frames','Profile photo','Rematch with the same person','Hide your country even with identity shown','VIP-only chat rooms','No ads'],account:'Optional account',accountHint:'Guest entry is instant with no account. An account only keeps VIP across your devices.',username:'Username',password:'Password',login:'Log in',register:'Create account',logout:'Log out',loggedInAs:'Logged in as',contactUs:'Contact us / Get VIP',contactText:'Want VIP or have a question? Contact us: pay Syriatel/Sham Cash inside Syria or USDT outside, send proof of payment, receive your activation code.',whatsapp:'WhatsApp',telegram:'Telegram',facebookPage:'Facebook page',termsBody:'18+ only.\n\n• No sign-up: enter instantly; name/settings stay on your device.\n• Chats are relayed live, never stored on the server, and deleted from your screen when they end. Reports keep a counter only, never message text.\n• Your country is derived from your connection IP and shown to your partner as country + flag only — never the IP itself. Hiding country is VIP.\n• Forbidden: abuse, harassment, illegal content, asking for personal info, scam links. Use report/block.\n• No photos inside chat in this version.\n• VIP is activated by code after manual payment confirmation (Syriatel/Sham Cash in Syria, USDT outside).'},
+tr:{brand:'Sodfa',tagline:'Dünyanın her yerinden bir yabancıyla sohbet et',online:'şu an çevrimiçi',heroTitle:'Bir yabancı, bir sohbet, sonra kaybolur',heroText:'Kayıt yok, hesap yok. Düğmeye bas ve gerçek biriyle anında bağlan. Sohbet bittiği anda silinir, asla saklanmaz.',start:'Hemen sohbete başla',editProfile:'Profil ›',matchLang:'Tercih edilen sohbet dili',countryChoice:'Yabancının ülkesini seç (VIP)',genderChoice:'Yabancının cinsiyetini seç (VIP)',room:'VIP odası',any:'Herkes',male:'Erkek',female:'Kadın',globalPool:'Küresel havuz',strict:'Sadece seçtiğim ülke/cinsiyeti bekle',strictHint:'Kapalı: müsait herkesle anında eşleşme. Açık: bekleyebilirsin; arama 30 saniye sonra genişler.',getVip:'VIP al',ad:'Reklam alanı',footNote:'Sadece gerçek insanlar · Kayıt yok · Sohbet bitince silinir · 18+',terms:'Şartlar ve gizlilik',waiting:'Birini arıyoruz…',cancel:'İptal',report:'Bildir',block:'Engelle',next:'Sonraki ⏭',send:'Gönder',leave:'Bitir ve çık',rematch:'Aynı kişiyle tekrar eşleş',deletedNote:'Bu sohbet bittiği anda silinir.',ageTitle:'Sadece yetişkinler',ageText:'Yabancı sohbeti 18+ içindir. Girerek yaşını onaylar ve kuralları kabul edersin.',ageYes:'18 yaşındayım, gir',profile:'Profil',saveNote:'Adın ve ayarların sadece cihazında saklanır.',nickname:'Takma ad',myGender:'Cinsiyetim',unspecified:'Belirtilmemiş',avatar:'Avatar',interests:'İlgi alanları',hideId:'Kimliği gizle',hideIdHint:'Yabancılar ad/fotoğraf olmadan “Yabancı” görür. Ülke görünür.',showId:'Kimliği göster',showIdHint:'Yabancılar adını, avatarını ve ilgi alanlarını görür.',hideCountry:'Ülkemi gizle',hideCountryHint:'Kimlik görünse bile ülke gizli kalır.',photo:'Profil fotoğrafı',removePhoto:'Fotoğrafı kaldır',frame:'Fotoğraf çerçevesi',nameColor:'Ad rengi',none:'Yok',save:'Kaydet',close:'Kapat',vipSub:'Yabancının ülkesini seç ve daha fazlası.',perMonth:'aylık',perYear:'yıllık',save17:'%17 tasarruf',payNote:'Ödeme: Suriye içinde Syriatel/Sham Cash, dışında Binance ile USDT. Onay sonrası aktivasyon kodu alırsın:',codePh:'Aktivasyon kodu',activate:'VIP etkinleştir',stranger:'Yabancı',from:'ülke:',countryHidden:'Ülke gizli',myCountry:'Ülkem',yourCountry:'Ülken',saved:'Cihazına kaydedildi ✓',vipActive:'VIP şu tarihe kadar aktif:',vipOnly:'Bu bir VIP özelliği ⭐',typing:'yazıyor…',connected:'Gerçek biriyle bağlandın. Merhaba de 👋',ended:'Sohbet bitti ve hemen silindi.',widened:'Beklememen için aramayı dünyaya genişlettik.',rate:'Yavaşla — çok fazla mesaj.',placeholder:'Mesajını yaz…',waitingHint:'Biri girer girmez anında eşleşeceksin.',queue:'şu an bekliyor',blockedDone:'Engellendi.',reportedDone:'Bildirim alındı.',rematchSent:'Tekrar eşleşme isteği gönderildi…',rematchInvite:'tekrar sohbet etmek istiyor. Kabul?',perks:['Yabancının ülkesini seç','Yabancının cinsiyetini seç','Öncelikli hızlı eşleşme','Altın VIP rozeti, renkli ad, çerçeveler','Profil fotoğrafı','Aynı kişiyle tekrar eşleşme','Ülkeni gizle','VIP odaları','Reklamsız'],account:'İsteğe bağlı hesap',accountHint:'Misafir girişi anında, hesap gerekmez. Hesap sadece VIP’i cihazlarında tutar.',username:'Kullanıcı adı',password:'Şifre',login:'Giriş yap',register:'Hesap oluştur',logout:'Çıkış yap',loggedInAs:'Giriş:',contactUs:'Bize ulaş / VIP al',contactText:'VIP mi istiyorsun? Suriye içinde Syriatel/Sham Cash, dışında USDT öde, kanıtı gönder, aktivasyon kodunu al.',whatsapp:'WhatsApp',telegram:'Telegram',facebookPage:'Facebook sayfası',termsBody:'Sadece 18+.\n\n• Kayıt yok; ad/ayarlar cihazında kalır.\n• Sohbetler saklanmaz, bitince silinir. Bildirimler sadece sayaç tutar.\n• Ülken IP’den türetilir ve sadece ülke+bayrak gösterilir; IP asla gösterilmez.\n• Taciz ve yasa dışı içerik yasaktır.'},
+de:{brand:'Sodfa',tagline:'Chatte mit einem Fremden überall auf der Welt',online:'jetzt online',heroTitle:'Ein Fremder, ein Chat, dann ist er weg',heroText:'Keine Anmeldung, kein Konto. Tippe und verbinde dich sofort mit einer echten Person. Der Chat wird beim Beenden gelöscht und nie gespeichert.',start:'Jetzt chatten',editProfile:'Profil ›',matchLang:'Bevorzugte Chatsprache',countryChoice:'Land des Fremden wählen (VIP)',genderChoice:'Geschlecht des Fremden wählen (VIP)',room:'VIP-Raum',any:'Egal',male:'Männlich',female:'Weiblich',globalPool:'Globaler Pool',strict:'Nur auf mein Land/Geschlecht warten',strictHint:'Aus: sofortiges Match mit jedem. An: du wartest evtl.; nach 30 Sekunden wird erweitert.',getVip:'VIP holen',ad:'Werbefläche',footNote:'Nur echte Menschen · Keine Anmeldung · Chats werden gelöscht · 18+',terms:'AGB & Datenschutz',waiting:'Suche jemanden…',cancel:'Abbrechen',report:'Melden',block:'Blockieren',next:'Weiter ⏭',send:'Senden',leave:'Beenden & gehen',rematch:'Erneut mit derselben Person',deletedNote:'Dieser Chat wird beim Beenden gelöscht.',ageTitle:'Nur für Erwachsene',ageText:'Fremden-Chat ist ab 18. Mit dem Betreten bestätigst du dein Alter und die Regeln.',ageYes:'Ich bin 18+, eintreten',profile:'Profil',saveNote:'Name und Einstellungen bleiben nur auf deinem Gerät.',nickname:'Spitzname',myGender:'Mein Geschlecht',unspecified:'Nicht angegeben',avatar:'Avatar',interests:'Interessen',hideId:'Identität verbergen',hideIdHint:'Fremde sehen „Fremder“ ohne Name/Foto. Land bleibt sichtbar.',showId:'Identität zeigen',showIdHint:'Fremde sehen Name, Avatar und Interessen.',hideCountry:'Mein Land verbergen',hideCountryHint:'Land bleibt auch bei gezeigter Identität verborgen.',photo:'Profilfoto',removePhoto:'Foto entfernen',frame:'Fotorahmen',nameColor:'Namensfarbe',none:'Keiner',save:'Speichern',close:'Schließen',vipSub:'Wähle das Land deines Fremden und mehr.',perMonth:'pro Monat',perYear:'pro Jahr',save17:'17% sparen',payNote:'Zahlung: Syriatel/Sham Cash in Syrien, USDT via Binance außerhalb. Nach Bestätigung erhältst du einen Code:',codePh:'Aktivierungscode',activate:'VIP aktivieren',stranger:'Fremder',from:'aus',countryHidden:'Land verborgen',myCountry:'Mein Land',yourCountry:'Dein Land',saved:'Auf deinem Gerät gespeichert ✓',vipActive:'VIP aktiv bis',vipOnly:'Das ist ein VIP-Feature ⭐',typing:'schreibt…',connected:'Mit einer echten Person verbunden. Sag hi 👋',ended:'Chat beendet und sofort gelöscht.',widened:'Suche weltweit erweitert, damit du nicht wartest.',rate:'Langsamer — zu viele Nachrichten.',placeholder:'Nachricht schreiben…',waitingHint:'Du wirst sofort gematcht, sobald jemand kommt.',queue:'warten jetzt',blockedDone:'Blockiert.',reportedDone:'Meldung erhalten.',rematchSent:'Rematch-Anfrage gesendet…',rematchInvite:'möchte erneut chatten. Annehmen?',perks:['Land des Fremden wählen','Geschlecht des Fremden wählen','Priorisiertes, schnelleres Matching','Goldenes VIP-Abzeichen, farbiger Name, Rahmen','Profilfoto','Rematch mit derselben Person','Land verbergen','VIP-Räume','Keine Werbung'],account:'Optionales Konto',accountHint:'Gastzugang ist sofort, ohne Konto. Ein Konto hält VIP nur auf deinen Geräten.',username:'Benutzername',password:'Passwort',login:'Anmelden',register:'Konto erstellen',logout:'Abmelden',loggedInAs:'Angemeldet als',contactUs:'Kontakt / VIP holen',contactText:'VIP gewünscht? Syriatel/Sham Cash in Syrien oder USDT außerhalb zahlen, Nachweis senden, Code erhalten.',whatsapp:'WhatsApp',telegram:'Telegram',facebookPage:'Facebook-Seite',termsBody:'Nur 18+.\n\n• Keine Anmeldung; Name/Einstellungen bleiben auf dem Gerät.\n• Chats werden nicht gespeichert und beim Beenden gelöscht.\n• Land wird aus der IP abgeleitet und nur als Land+Flagge gezeigt; IP nie.\n• Missbrauch und illegale Inhalte verboten.'},
+fr:{brand:'Sodfa',tagline:'Discute avec un inconnu partout dans le monde',online:'en ligne',heroTitle:'Un inconnu, une discussion, puis elle disparaît',heroText:"Sans inscription ni compte. Appuie et connecte-toi instantanément à une vraie personne. La discussion est supprimée dès la fin, jamais stockée.",start:'Commencer maintenant',editProfile:'Profil ›',matchLang:'Langue de discussion préférée',countryChoice:"Choisir le pays de l'inconnu (VIP)",genderChoice:"Choisir le genre de l'inconnu (VIP)",room:'Salon VIP',any:'Peu importe',male:'Homme',female:'Femme',globalPool:'Pool mondial',strict:'Attendre seulement mon pays/genre choisi',strictHint:'Off: match instantané avec tous. On: attente possible; élargissement après 30 secondes.',getVip:'Obtenir VIP',ad:'Espace publicitaire',footNote:'Vraies personnes · Sans inscription · Discussions supprimées · 18+',terms:'Conditions et confidentialité',waiting:'Recherche de quelqu’un…',cancel:'Annuler',report:'Signaler',block:'Bloquer',next:'Suivant ⏭',send:'Envoyer',leave:'Terminer et partir',rematch:'Retrouver la même personne',deletedNote:'Cette discussion est supprimée dès la fin.',ageTitle:'Adultes uniquement',ageText:'Discussion entre inconnus réservée aux 18+. En entrant, tu confirmes ton âge et les règles.',ageYes:"J'ai 18+, entrer",profile:'Profil',saveNote:'Ton nom et tes réglages restent sur ton appareil.',nickname:'Pseudo',myGender:'Mon genre',unspecified:'Non précisé',avatar:'Avatar',interests:'Centres d’intérêt',hideId:"Masquer l'identité",hideIdHint:'Les inconnus voient « Inconnu » sans nom ni photo. Le pays reste visible.',showId:"Afficher l'identité",showIdHint:'Les inconnus voient ton nom, avatar et intérêts.',hideCountry:'Masquer mon pays',hideCountryHint:'Le pays reste masqué même identité affichée.',photo:'Photo de profil',removePhoto:'Retirer la photo',frame:'Cadre photo',nameColor:'Couleur du nom',none:'Aucun',save:'Enregistrer',close:'Fermer',vipSub:"Choisis le pays de ton inconnu, et plus.",perMonth:'par mois',perYear:'par an',save17:'Économise 17%',payNote:'Paiement : Syriatel/Sham Cash en Syrie, USDT via Binance ailleurs. Après confirmation, tu reçois un code :',codePh:"Code d'activation",activate:'Activer VIP',stranger:'Inconnu',from:'de',countryHidden:'Pays masqué',myCountry:'Mon pays',yourCountry:'Ton pays',saved:'Enregistré sur ton appareil ✓',vipActive:"VIP actif jusqu'au",vipOnly:'Fonction VIP ⭐',typing:'écrit…',connected:'Connecté à une vraie personne. Dis bonjour 👋',ended:'Discussion terminée et supprimée immédiatement.',widened:'Recherche élargie au monde entier.',rate:'Ralentis — trop de messages.',placeholder:'Écris ton message…',waitingHint:'Match instantané dès que quelqu’un entre.',queue:'en attente',blockedDone:'Bloqué.',reportedDone:'Signalement reçu.',rematchSent:'Demande envoyée…',rematchInvite:'veut rediscuter. Accepter ?',perks:["Choisir le pays de l'inconnu","Choisir le genre de l'inconnu",'Match prioritaire et rapide','Badge VIP doré, nom coloré, cadres','Photo de profil','Retrouver la même personne','Masquer ton pays','Salons VIP','Sans publicité'],account:'Compte optionnel',accountHint:'Entrée invité instantanée, sans compte. Le compte garde VIP sur tes appareils.',username:'Nom d’utilisateur',password:'Mot de passe',login:'Se connecter',register:'Créer un compte',logout:'Se déconnecter',loggedInAs:'Connecté :',contactUs:'Contact / VIP',contactText:'Tu veux VIP ? Syriatel/Sham Cash en Syrie ou USDT ailleurs, envoie la preuve, reçois ton code.',whatsapp:'WhatsApp',telegram:'Telegram',facebookPage:'Page Facebook',termsBody:'18+ uniquement.\n\n• Sans inscription; nom/réglages sur ton appareil.\n• Discussions jamais stockées, supprimées à la fin.\n• Pays déduit de l’IP, affiché comme pays+drapeau; jamais l’IP.\n• Abus et contenu illégal interdits.'},
+es:{brand:'Sodfa',tagline:'Chatea con un extraño en cualquier parte del mundo',online:'en línea ahora',heroTitle:'Un extraño, un chat, y desaparece',heroText:'Sin registro ni cuenta. Toca y conéctate al instante con una persona real. El chat se borra al terminar y nunca se guarda.',start:'Empezar a chatear',editProfile:'Perfil ›',matchLang:'Idioma preferido del chat',countryChoice:'Elegir país del extraño (VIP)',genderChoice:'Elegir género del extraño (VIP)',room:'Sala VIP',any:'Cualquiera',male:'Masculino',female:'Femenino',globalPool:'Grupo global',strict:'Esperar solo mi país/género elegido',strictHint:'Off: match instantáneo con cualquiera. On: puedes esperar; se amplía tras 30 segundos.',getVip:'Obtener VIP',ad:'Espacio publicitario',footNote:'Personas reales · Sin registro · Chats borrados al terminar · 18+',terms:'Términos y privacidad',waiting:'Buscando a alguien…',cancel:'Cancelar',report:'Reportar',block:'Bloquear',next:'Siguiente ⏭',send:'Enviar',leave:'Terminar y salir',rematch:'Volver con la misma persona',deletedNote:'Este chat se borra al terminar.',ageTitle:'Solo adultos',ageText:'Chat con extraños para mayores de 18. Al entrar confirmas tu edad y las reglas.',ageYes:'Tengo 18+, entrar',profile:'Perfil',saveNote:'Tu nombre y ajustes se guardan solo en tu dispositivo.',nickname:'Apodo',myGender:'Mi género',unspecified:'Sin especificar',avatar:'Avatar',interests:'Intereses',hideId:'Ocultar identidad',hideIdHint:'Los extraños ven “Extraño” sin nombre ni foto. El país se sigue viendo.',showId:'Mostrar identidad',showIdHint:'Los extraños ven tu nombre, avatar e intereses.',hideCountry:'Ocultar mi país',hideCountryHint:'El país queda oculto aunque muestres identidad.',photo:'Foto de perfil',removePhoto:'Quitar foto',frame:'Marco de foto',nameColor:'Color del nombre',none:'Ninguno',save:'Guardar',close:'Cerrar',vipSub:'Elige el país de tu extraño y más.',perMonth:'al mes',perYear:'al año',save17:'Ahorra 17%',payNote:'Pago: Syriatel/Sham Cash en Siria, USDT vía Binance fuera. Tras confirmar recibes un código:',codePh:'Código de activación',activate:'Activar VIP',stranger:'Extraño',from:'de',countryHidden:'País oculto',myCountry:'Mi país',yourCountry:'Tu país',saved:'Guardado en tu dispositivo ✓',vipActive:'VIP activo hasta',vipOnly:'Función VIP ⭐',typing:'escribiendo…',connected:'Conectado con una persona real. Saluda 👋',ended:'Chat terminado y borrado de inmediato.',widened:'Ampliamos la búsqueda a todo el mundo.',rate:'Más despacio — demasiados mensajes.',placeholder:'Escribe tu mensaje…',waitingHint:'Match instantáneo en cuanto entre alguien.',queue:'esperando ahora',blockedDone:'Bloqueado.',reportedDone:'Reporte recibido.',rematchSent:'Solicitud enviada…',rematchInvite:'quiere chatear otra vez. ¿Aceptar?',perks:['Elegir el país del extraño','Elegir el género del extraño','Match prioritario y rápido','Insignia VIP dorada, nombre de color, marcos','Foto de perfil','Volver con la misma persona','Ocultar tu país','Salas VIP','Sin anuncios'],account:'Cuenta opcional',accountHint:'Entrada de invitado instantánea, sin cuenta. La cuenta solo guarda VIP en tus dispositivos.',username:'Usuario',password:'Contraseña',login:'Iniciar sesión',register:'Crear cuenta',logout:'Cerrar sesión',loggedInAs:'Sesión:',contactUs:'Contacto / VIP',contactText:'¿Quieres VIP? Syriatel/Sham Cash en Siria o USDT fuera, envía el comprobante y recibe tu código.',whatsapp:'WhatsApp',telegram:'Telegram',facebookPage:'Página de Facebook',termsBody:'Solo 18+.\n\n• Sin registro; nombre/ajustes en tu dispositivo.\n• Chats nunca guardados, borrados al terminar.\n• País derivado de la IP, mostrado como país+bandera; nunca la IP.\n• Abuso y contenido ilegal prohibidos.'}
+};
+
+/* ---- state: nickname/profile saved on device (localStorage), no account ---- */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let profile=Object.assign({nickname:'',avatar:'star',photo:null,frame:'',nameColor:'#b45309',gender:'',interests:[],hideIdentity:false,hideCountry:false,country:'',countryManual:false,language:'ar',filterCountry:'',filterGender:'',filterRoom:'',strict:false},LS.get('sodfa_profile_v1',{}));
+let uiLang=LS.get('sodfa_ui_lang','ar'); if(!I[uiLang])uiLang='ar';
+let vipToken=LS.get('sodfa_vip_token',null);
+let sessionToken=LS.get('sodfa_session_token',null),accountName=LS.get('sodfa_username',null),accountVipExpiry=0;
+let anonId=LS.get('sodfa_anon_id',null);
+if(!anonId){anonId='a-'+Math.random().toString(36).slice(2)+Date.now().toString(36);LS.set('sodfa_anon_id',anonId);}
+let myCountry=profile.country||((navigator.language||'').match(/[-_]([A-Za-z]{2})\b/)||[])[1]?.toUpperCase()||'SY',myFlag='',isVip=false,ws=null,state='home',waitTimer=null,waitStart=0,typingTimer=null;
+const t=k=>(I[uiLang]&&I[uiLang][k])||I.en[k]||k;
+function saveProfile(){LS.set('sodfa_profile_v1',profile);}
+function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',3200);}
+function countryName(cc){if(!/^[A-Z]{2}$/.test(cc||''))cc='SY';try{return new Intl.DisplayNames([uiLang],{type:'region'}).of(cc)||cc}catch{return cc}}
+function avatarHTML(el,p){el.className='avatar'+(p.frame?' frame-'+p.frame:'');if(p.photo){el.innerHTML='<img alt="" src="'+p.photo+'">';el.style.background='none';}else{const a=AVATARS[p.avatar]||AVATARS.star;el.textContent=a[0];el.style.background='linear-gradient(145deg,'+a[1]+',#3d2c17)';}}
+
+function applyLang(){
+  document.documentElement.lang=uiLang;document.documentElement.dir=uiLang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t(el.dataset.i);});
+  $('vipCode').placeholder=t('codePh');$('msgInput').placeholder=t('placeholder');
+  $('perkList').innerHTML=t('perks').map(p=>'<li>'+p+'</li>').join('');
+  $('termsBody').textContent=t('termsBody');
+  buildSelects();renderProfileCard();renderProfileForm();
+}
+function buildSelects(){
+  const ml=$('matchLang');ml.innerHTML=MATCH_LANGS.map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join('');ml.value=profile.language||uiLang;
+  const fc=$('filterCountry');
+  fc.innerHTML='<option value="">'+t('any')+'</option>'+COUNTRY_CODES.map(cc=>'<option value="'+cc+'">'+flagOf(cc)+' '+countryName(cc)+'</option>').join('');
+  fc.value=profile.filterCountry||'';
+  const pc=$('pfCountry');
+  pc.innerHTML=COUNTRY_CODES.map(cc=>'<option value="'+cc+'">'+flagOf(cc)+' '+countryName(cc)+'</option>').join('');
+  pc.value=profile.country||myCountry||'SY';
+}
+function flagOf(cc){cc=/^[A-Z]{2}$/.test(cc||'')?cc:'SY';return String.fromCodePoint(...[...cc].map(c=>0x1f1e6+c.charCodeAt(0)-65));}
+myFlag=flagOf(myCountry);
+
+function renderProfileCard(){
+  avatarHTML($('pcAvatar'),profile);
+  const name=profile.nickname||t('stranger');
+  $('pcName').textContent=profile.hideIdentity?t('stranger')+' ('+name+')':name;
+  $('pcName').style.color=isVip&&profile.nameColor?profile.nameColor:'';
+  $('pcVip').innerHTML=isVip?'<span class="vipbadge">VIP</span>':'';
+  $('pcSub').textContent=myFlag+' '+t('yourCountry')+': '+countryName(myCountry)+' · '+(MATCH_LANGS.find(l=>l[0]===profile.language)||[])[1];
+  $('adSlot').style.display=isVip?'none':'block';
+  $('strictRow').style.display=isVip?'flex':'none';
+  ['countryLock','genderLock','roomLock'].forEach(id=>$(id).style.display=isVip?'none':'block');
+  $('vipStatus').textContent=isVip?t('vipActive')+' '+new Date(vipExpiry()).toLocaleDateString(uiLang):'';
+}
+function vipExpiry(){let e=accountVipExpiry||0;try{e=Math.max(e,JSON.parse(atob(vipToken.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).exp)}catch{}return e}
+function checkVipLocal(){isVip=vipExpiry()>Date.now();}
+
+/* profile form */
+function renderProfileForm(){
+  $('pfName').value=profile.nickname||'';$('pfGender').value=profile.gender||'';
+  $('pfFrame').value=profile.frame||'';$('pfColor').value=profile.nameColor||'#b45309';
+  $('hideIdTgl').classList.toggle('on',!!profile.hideIdentity);
+  $('showIdTgl').classList.toggle('on',!profile.hideIdentity);
+  $('hideCountryTgl').classList.toggle('on',!!profile.hideCountry);
+  $('strictTgl').classList.toggle('on',!!profile.strict);
+  $('avatarRow').innerHTML=Object.entries(AVATARS).map(([k,[sym,col]])=>
+    '<button type="button" class="avbtn'+(profile.avatar===k?' sel':'')+'" data-av="'+k+'" style="background:linear-gradient(145deg,'+col+',#3d2c17)">'+sym+'</button>').join('');
+  document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{profile.avatar=b.dataset.av;saveProfile();renderProfileForm();renderProfileCard();});
+  $('interestRow').innerHTML=INTERESTS.map(i=>'<button type="button" class="chip'+(profile.interests.includes(i)?' sel':'')+'" data-in="'+i+'">'+i+'</button>').join('');
+  document.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{const i=b.dataset.in;profile.interests=profile.interests.includes(i)?profile.interests.filter(x=>x!==i):[...profile.interests,i].slice(0,6);saveProfile();renderProfileForm();});
+  avatarHTML($('pfAvatar'),profile);
+  $('pfPreviewName').textContent=profile.hideIdentity?t('stranger'):(profile.nickname||t('stranger'));
+  $('pfPreviewSub').textContent=(profile.hideCountry&&isVip?'🔒 '+t('countryHidden'):myFlag+' '+countryName(myCountry));
+  if($('pfCountry'))$('pfCountry').value=profile.country||myCountry||'SY';
+}
+function openModal(id){$(id).classList.add('open');}
+function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id!=='ageModal')closeModals();}));
+
+$('profileCard').onclick=()=>{renderProfileForm();openModal('profileModal');};
+$('pfName').oninput=e=>{profile.nickname=e.target.value.trim();saveProfile();renderProfileCard();renderProfileFormPreview();};
+function renderProfileFormPreview(){$('pfPreviewName').textContent=profile.hideIdentity?t('stranger'):(profile.nickname||t('stranger'));}
+$('pfGender').onchange=e=>{profile.gender=e.target.value;saveProfile();};
+$('pfCountry').onchange=e=>{profile.country=e.target.value;profile.countryManual=true;saveProfile();sendWs({type:'country-update',signals:browserSignals()});renderProfileForm();};
+$('pfFrame').onchange=e=>{if(!isVip){toast(t('vipOnly'));openModal('vipModal');return;}profile.frame=e.target.value;saveProfile();renderProfileForm();renderProfileCard();};
+$('pfColor').onchange=e=>{if(!isVip){toast(t('vipOnly'));return;}profile.nameColor=e.target.value;saveProfile();renderProfileCard();};
+$('hideIdTgl').onclick=()=>{profile.hideIdentity=!profile.hideIdentity;saveProfile();renderProfileForm();renderProfileCard();};
+$('showIdTgl').onclick=()=>{profile.hideIdentity=false;saveProfile();renderProfileForm();renderProfileCard();};
+$('hideCountryTgl').onclick=()=>{if(!isVip){toast(t('vipOnly'));openModal('vipModal');return;}profile.hideCountry=!profile.hideCountry;saveProfile();renderProfileForm();};
+$('strictTgl').onclick=()=>{profile.strict=!profile.strict;saveProfile();renderProfileForm();};
+$('profileSave').onclick=()=>{saveProfile();closeModals();renderProfileCard();toast(t('saved'));};
+$('photoInput').onchange=e=>{
+  if(!isVip){toast(t('vipOnly'));openModal('vipModal');e.target.value='';return;}
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=Math.min(256,img.width,img.height);c.width=c.height=256;const x=c.getContext('2d');x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);profile.photo=c.toDataURL('image/jpeg',0.82);saveProfile();renderProfileForm();renderProfileCard();URL.revokeObjectURL(img.src);};
+  img.src=URL.createObjectURL(f);
+};
+$('photoRemove').onclick=()=>{profile.photo=null;saveProfile();renderProfileForm();renderProfileCard();};
+
+/* VIP-only filters: locked for free users, upsell on tap. Country choice is VIP-exclusive. */
+function guardVip(el,get,set){
+  el.addEventListener('focus',()=>{if(!isVip){el.blur();toast(t('vipOnly'));openModal('vipModal');}});
+  el.onchange=()=>{if(!isVip){el.value='';toast(t('vipOnly'));openModal('vipModal');return;}set(el.value);saveProfile();};
+}
+guardVip($('filterCountry'),null,v=>profile.filterCountry=v);
+guardVip($('filterGender'),null,v=>profile.filterGender=v);
+guardVip($('filterRoom'),null,v=>profile.filterRoom=v);
+$('filterGender').value=profile.filterGender||'';$('filterRoom').value=profile.filterRoom||'';
+$('matchLang').onchange=e=>{profile.language=e.target.value;saveProfile();renderProfileCard();};
+$('vipBtn').onclick=()=>openModal('vipModal');
+$('termsBtn').onclick=()=>openModal('termsModal');
+$('redeemBtn').onclick=async()=>{
+  const code=$('vipCode').value.trim();if(!code)return;
+  try{const r=await fetch('/api/vip/redeem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,sessionToken})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||'error');
+    vipToken=j.token;LS.set('sodfa_vip_token',vipToken);if(j.accountVipExpiresAt)accountVipExpiry=j.accountVipExpiresAt;checkVipLocal();closeModals();renderProfileCard();toast('⭐ VIP ✓');
+  }catch(e){toast('✗ '+e.message);}
+};
+$('uiLang').value=uiLang;
+$('uiLang').onchange=e=>{uiLang=e.target.value;LS.set('sodfa_ui_lang',uiLang);applyLang();};
+
+/* ---- websocket: instant global matching, real counts only ---- */
+function setView(v){state=v;$('homeView').style.display=v==='home'?'block':'none';$('waitView').style.display=v==='wait'?'block':'none';$('chatView').style.display=v==='chat'?'block':'none';}
+function sysMsg(text){const d=document.createElement('div');d.className='sys';d.textContent=text;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;}
+function addMsg(text,me){const d=document.createElement('div');d.className='bubble '+(me?'me':'them');d.textContent=text;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;}
+function connect(){
+  const proto=location.protocol==='https:'?'wss:':'ws:';
+  const sig=browserSignals();
+  const qs=new URLSearchParams({tz:sig.timezone,locale:sig.locale,country:sig.profileCountry,manual:sig.profileCountryManual?'1':'0',lang:sig.language});
+  ws=new WebSocket(proto+'//'+location.host+'/ws?'+qs);
+  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch{return}handle(m);};
+  ws.onclose=()=>{setTimeout(connect,2000);};
+}
+function sendWs(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));}
+function handle(m){
+  if(m.type==='hello'){myCountry=m.countryCode;myFlag=m.flag;if(!profile.country){profile.country=myCountry;saveProfile();}renderProfileCard();renderProfileForm();}
+  else if(m.type==='stats'){$('onlineCount').textContent=m.online;$('waitOnline').textContent=m.online;
+    $('queueNote').textContent=m.waiting>0?('🟢 '+m.waiting+' '+t('queue')):'';}
+  else if(m.type==='vip-status'){isVip=m.vip;renderProfileCard();}
+  else if(m.type==='waiting'){setView('wait');waitStart=Date.now();$('waitHint').textContent=t('waitingHint');
+    clearInterval(waitTimer);waitTimer=setInterval(()=>{$('waitSecs').textContent=Math.floor((Date.now()-waitStart)/1000);},250);}
+  else if(m.type==='matched'){clearInterval(waitTimer);setView('chat');$('msgs').innerHTML='';$('rematchBtn').style.display='none';
+    const p=m.partner;avatarHTML($('partnerAvatar'),p);
+    $('partnerName').textContent=p.hidden?t('stranger'):(p.nickname||t('stranger'));
+    $('partnerName').style.color=p.nameColor||'';
+    $('partnerSub').innerHTML=(p.vip?'<span class="vipbadge">VIP</span> ':'')+p.flag+' '+(p.countryHidden?t('countryHidden'):countryName(p.countryCode))+(p.interests&&p.interests.length?' · '+p.interests.join(', '):'');
+    sysMsg(t('connected'));if(m.widened)sysMsg(t('widened'));$('msgInput').focus();}
+  else if(m.type==='msg'){addMsg(m.text,false);$('typing').textContent='';}
+  else if(m.type==='typing'){$('typing').textContent=t('typing');clearTimeout(typingTimer);typingTimer=setTimeout(()=>$('typing').textContent='',2500);}
+  else if(m.type==='ended'){clearInterval(waitTimer);$('msgs').innerHTML=''; /* chat deleted immediately */
+    if(state==='chat'){sysMsg(t('ended'));$('rematchBtn').style.display=isVip?'inline-block':'none';}
+    if(!m.self&&state==='chat'){/* stay on ended screen; Next starts fresh */}}
+  else if(m.type==='rate-limited')toast(t('rate'));
+  else if(m.type==='block-done'){toast(t('blockedDone'));setView('home');}
+  else if(m.type==='report-done'){toast(t('reportedDone'));setView('home');}
+  else if(m.type==='rematch-sent')toast(t('rematchSent'));
+  else if(m.type==='rematch-unavailable')toast('✗');
+  else if(m.type==='rematch-invite'){if(confirm((m.partner.nickname||t('stranger'))+' '+t('rematchInvite')))sendWs({type:'rematch-accept'});}
+  else if(m.type==='vip-required'){toast(t('vipOnly'));openModal('vipModal');}
+}
+function browserSignals(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}return{timezone:tz,locale:navigator.language||'',profileCountry:profile.country||myCountry||'SY',profileCountryManual:!!profile.countryManual,language:profile.language};}
+function joinPayload(){return{type:'join',anonId,vipToken,sessionToken,profile:{nickname:profile.nickname,avatar:profile.avatar,photo:profile.photo,frame:profile.frame,nameColor:profile.nameColor,gender:profile.gender,language:profile.language,interests:profile.interests,hideIdentity:profile.hideIdentity,hideCountry:profile.hideCountry,country:profile.country||myCountry},signals:browserSignals(),
+  filters:isVip?{country:profile.filterCountry||null,gender:profile.filterGender||null,room:profile.filterRoom||null,strict:!!profile.strict}:{}};}
+$('startBtn').onclick=()=>{if(!sessionStorage.getItem('sodfa_age_ok')){openModal('ageModal');return;}sendWs(joinPayload());};
+$('ageYes').onclick=()=>{sessionStorage.setItem('sodfa_age_ok','1');closeModals();sendWs(joinPayload());};
+$('cancelWait').onclick=()=>{sendWs({type:'cancel'});clearInterval(waitTimer);setView('home');};
+$('nextBtn').onclick=()=>{$('msgs').innerHTML='';sendWs(joinPayload());sendWs({type:'next'});};
+$('leaveBtn').onclick=()=>{sendWs({type:'leave'});$('msgs').innerHTML='';setView('home');};
+$('blockBtn').onclick=()=>sendWs({type:'block'});
+$('reportBtn').onclick=()=>sendWs({type:'report'});
+$('rematchBtn').onclick=()=>sendWs({type:'rematch'});
+function doSend(){const v=$('msgInput').value.trim();if(!v)return;sendWs({type:'msg',text:v});addMsg(v,true);$('msgInput').value='';}
+$('sendBtn').onclick=doSend;
+$('msgInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSend();});
+let lastTyping=0;$('msgInput').addEventListener('input',()=>{const n=Date.now();if(n-lastTyping>1500){lastTyping=n;sendWs({type:'typing'});}});
+
+/* optional account + contact links (env-configured, hidden if unset) */
+function renderAccount(){
+  $('accountStatus').textContent=accountName?(t('loggedInAs')+' '+accountName+(isVip?' · VIP ✓':'')):'';
+  $('logoutBtn').style.display=accountName?'inline-block':'none';
+}
+async function authCall(path){
+  const username=$('accUser').value.trim(),password=$('accPass').value;
+  try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||'error');
+    sessionToken=j.token;accountName=j.username;accountVipExpiry=j.vipExpiresAt||0;
+    LS.set('sodfa_session_token',sessionToken);LS.set('sodfa_username',accountName);
+    checkVipLocal();renderAccount();renderProfileCard();closeModals();toast('👤 '+accountName+' ✓');
+  }catch(e){toast('✗ '+e.message);}
+}
+$('accountBtn').onclick=()=>{renderAccount();openModal('accountModal');};
+$('loginBtn').onclick=()=>authCall('/api/auth/login');
+$('registerBtn').onclick=()=>authCall('/api/auth/register');
+$('logoutBtn').onclick=()=>{sessionToken=null;accountName=null;accountVipExpiry=0;LS.set('sodfa_session_token',null);LS.set('sodfa_username',null);checkVipLocal();renderAccount();renderProfileCard();};
+if(sessionToken){fetch('/api/auth/me',{headers:{Authorization:'Bearer '+sessionToken}}).then(r=>r.ok?r.json():null).then(j=>{
+  if(j){accountName=j.username;accountVipExpiry=j.vipExpiresAt||0;checkVipLocal();renderProfileCard();}
+  else{sessionToken=null;accountName=null;LS.set('sodfa_session_token',null);LS.set('sodfa_username',null);}
+}).catch(()=>{});}
+fetch('/api/config').then(r=>r.json()).then(j=>{
+  const c=j.contact||{};const items=[['whatsapp','💬 '+t('whatsapp')],['telegram','✈️ '+t('telegram')],['facebook','📘 '+t('facebookPage')]];
+  const html=items.filter(([k])=>c[k]).map(([k,label])=>'<a class="btn gold" style="text-decoration:none" target="_blank" rel="noopener" href="'+c[k]+'">'+label+'</a>').join('');
+  document.querySelectorAll('.contactBtns').forEach(el=>el.innerHTML=html);
+}).catch(()=>{});
+
+checkVipLocal();applyLang();connect();
+if(!sessionStorage.getItem('sodfa_age_ok'))openModal('ageModal');
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sodfa
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: VIP_SECRET
+        generateValue: true
+      - key: CONTACT_TELEGRAM
+        value: "https://t.me/ayman731"
