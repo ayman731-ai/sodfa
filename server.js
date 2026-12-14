@@ -345,7 +345,8 @@ function broadcastStats() {
   for (const c of clients) send(c, msg);
 }
 
-function publicProfile(c) {
+const VIP_SKINS = ['diamond', 'royal', 'ruby'];
+function publicProfile(c, viewer) {
   const p = c.profile;
   const hidden = !!p.hideIdentity;
   const hideCountry = c.vip && p.hideCountry;
@@ -357,7 +358,7 @@ function publicProfile(c) {
     frame: !hidden && c.vip ? p.frame : null,
     nameColor: !hidden && c.vip ? p.nameColor : null,
     vip: !!c.vip,
-    gender: hidden ? null : p.gender,
+    gender: hidden || !(viewer && viewer.vip) ? null : p.gender, // partner gender: VIP viewers only
     language: p.language,
     interests: hidden ? [] : p.interests,
     countryCode: hideCountry ? null : c.countryCode, // shown normally for everyone
@@ -399,8 +400,8 @@ function pair(a, b) {
   const widened = (c, other) => !!(c.vip && c.filters.strict &&
     ((c.filters.country && c.filters.country !== other.countryCode) ||
      (c.filters.gender && c.filters.gender !== other.profile.gender)));
-  send(a, { type: 'matched', partner: publicProfile(b), widened: widened(a, b) });
-  send(b, { type: 'matched', partner: publicProfile(a), widened: widened(b, a) });
+  send(a, { type: 'matched', partner: publicProfile(b, a), widened: widened(a, b) });
+  send(b, { type: 'matched', partner: publicProfile(a, b), widened: widened(b, a) });
   broadcastStats();
 }
 
@@ -444,7 +445,8 @@ function joinQueue(c) {
   broadcastStats();
 }
 
-const AVATARS = ['star', 'moon', 'wave', 'leaf', 'flame', 'gem', 'cat', 'bird'];
+const AVATARS = ['cat', 'fox', 'panda', 'owl', 'rabbit', 'turtle', 'fish', 'butterfly', 'bird',
+  'rocket', 'planet', 'star', 'moon', 'sun', 'leaf', 'gem', 'wave', 'flame']; // gender-neutral only
 const FRAMES = ['gold', 'violet', 'teal', 'rose'];
 function sanitizeProfile(raw, vip) {
   const p = raw || {};
@@ -463,6 +465,7 @@ function sanitizeProfile(raw, vip) {
     hideIdentity: !!p.hideIdentity,
     hideCountry: vip ? !!p.hideCountry : false,
     country: validCc(p.country),
+    theme: VIP_SKINS.includes(p.theme) && !vip ? 'gold' : (cleanText(p.theme, 24) || 'gold'), // luxury themes VIP-only
   };
 }
 function sanitizeFilters(raw, vip) {
@@ -483,7 +486,7 @@ wss.on('connection', async (ws, req) => {
   const c = {
     id: nextId++, ws, anonId: null, profile: sanitizeProfile({}, false),
     filters: sanitizeFilters({}, false), vip: null, partner: null,
-    lastPartner: null, joinedAt: 0, msgTimes: [], countryCode: DEFAULT_COUNTRY,
+    lastPartner: null, joinedAt: 0, msgTimes: [], imgTimes: [], countryCode: DEFAULT_COUNTRY,
   };
   clients.add(c);
   const q = new URL(req.url, 'http://x').searchParams;
@@ -510,7 +513,7 @@ wss.on('connection', async (ws, req) => {
         language: (m.signals && m.signals.language) || c.profile.language,
       }));
       send(c, { type: 'hello', countryCode: c.countryCode, flag: flagEmoji(c.countryCode), online: clients.size });
-      send(c, { type: 'vip-status', vip: !!c.vip, expiresAt: c.vip ? c.vip.exp : null, username: c.username || null });
+      send(c, { type: 'vip-status', vip: !!c.vip, expiresAt: c.vip ? c.vip.exp : null, username: c.username || null, theme: c.profile.theme });
       joinQueue(c);
     } else if (m.type === 'country-update') {
       c.countryCode = await resolveCountry(req, m.signals);
@@ -525,6 +528,21 @@ wss.on('connection', async (ws, req) => {
       c.msgTimes.push(now);
       const text = filterProfanity(cleanText(m.text, 1000));
       if (text) send(c.partner, { type: 'msg', text, at: now }); // relay only, never stored
+    } else if (m.type === 'img') {
+      // Sending photos in chat: VIP-only, relayed in memory, never stored,
+      // deleted with the chat (client wipes messages on end).
+      if (!c.partner) return;
+      if (!c.vip) { send(c, { type: 'vip-required', feature: 'photo' }); return; }
+      const image = typeof m.image === 'string' ? m.image : '';
+      if (image.length > 350000 || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(image)) {
+        send(c, { type: 'img-rejected' }); return;
+      }
+      const now = Date.now();
+      c.imgTimes = c.imgTimes.filter((x) => now - x < 60000);
+      c.msgTimes = c.msgTimes.filter((x) => now - x < 60000);
+      if (c.imgTimes.length >= 10 || c.msgTimes.length >= 30) { send(c, { type: 'rate-limited' }); return; }
+      c.imgTimes.push(now); c.msgTimes.push(now);
+      send(c.partner, { type: 'img', image, at: now }); // relay only, never stored
     } else if (m.type === 'typing') {
       if (c.partner) send(c.partner, { type: 'typing' });
     } else if (m.type === 'next') {
@@ -553,7 +571,7 @@ wss.on('connection', async (ws, req) => {
       if (!c.vip) { send(c, { type: 'vip-required', feature: 'rematch' }); return; }
       if (target && clients.has(target) && !target.partner && !isBlocked(c, target)) {
         target.rematchFrom = c;
-        send(target, { type: 'rematch-invite', partner: publicProfile(c) });
+        send(target, { type: 'rematch-invite', partner: publicProfile(c, target) });
         send(c, { type: 'rematch-sent' });
       } else send(c, { type: 'rematch-unavailable' });
     } else if (m.type === 'rematch-accept') {
