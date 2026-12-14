@@ -83,7 +83,7 @@ function filterProfanity(text) {
  * Layered, always returns a concrete ISO country code:
  *  1. proxy headers (cf-ipcountry / x-vercel-ip-country)
  *  2. server-side IP geolocation, several providers in sequence, cached
- *  3. manually corrected profile country (user fixed the auto-detected prefill)
+ *  3. manually corrected profile country (VIP-only own-country setting)
  *  4. browser timezone -> country, then browser locale region
  *  5. profile country as saved on the device
  *  6. chat-language default, then DEFAULT_COUNTRY
@@ -183,15 +183,18 @@ function sanitizeSignals(raw) {
     language: cleanText(s.language, 8),
   };
 }
-async function resolveCountry(req, signals) {
+async function resolveCountry(req, signals, vip) {
   const sig = sanitizeSignals(signals);
+  // Own-country setting is VIP-only: a manually chosen profile country is
+  // honoured only for a verified VIP and overrides the IP country. Free
+  // users (and spoofed payloads) always keep the auto-detected country.
+  if (vip && sig.profileCountryManual && sig.profileCountry) return sig.profileCountry;
   const fromIp = await countryFromIp(req);
   if (fromIp) return fromIp;
-  if (sig.profileCountryManual && sig.profileCountry) return sig.profileCountry; // user corrected the prefill
   if (TZ_TO_COUNTRY[sig.timezone]) return TZ_TO_COUNTRY[sig.timezone];
   const region = (sig.locale.match(/[-_]([A-Za-z]{2})\b/) || [])[1];
   if (validCc(region)) return validCc(region);
-  if (sig.profileCountry) return sig.profileCountry;
+  if (vip && sig.profileCountry) return sig.profileCountry;
   const lang = (sig.locale.split(/[-_]/)[0] || sig.language || '').toLowerCase();
   return LANG_DEFAULT_COUNTRY[lang] || DEFAULT_COUNTRY;
 }
@@ -459,12 +462,12 @@ function sanitizeProfile(raw, vip) {
     photo,
     frame: vip && FRAMES.includes(p.frame) ? p.frame : null,
     nameColor: vip && /^#[0-9a-fA-F]{6}$/.test(p.nameColor || '') ? p.nameColor : null,
-    gender: ['male', 'female'].includes(p.gender) ? p.gender : null,
+    gender: vip && ['male', 'female'].includes(p.gender) ? p.gender : null, // own gender: VIP-only
     language: cleanText(p.language, 8) || 'ar',
     interests: Array.isArray(p.interests) ? p.interests.map((i) => cleanText(i, 24)).filter(Boolean).slice(0, 6) : [],
     hideIdentity: !!p.hideIdentity,
     hideCountry: vip ? !!p.hideCountry : false,
-    country: validCc(p.country),
+    country: vip ? validCc(p.country) : null, // own country: VIP-only
     theme: VIP_SKINS.includes(p.theme) && !vip ? 'gold' : (cleanText(p.theme, 24) || 'gold'), // luxury themes VIP-only
   };
 }
@@ -511,12 +514,14 @@ wss.on('connection', async (ws, req) => {
       c.countryCode = await resolveCountry(req, Object.assign({}, m.signals, {
         profileCountry: (m.signals && m.signals.profileCountry) || c.profile.country,
         language: (m.signals && m.signals.language) || c.profile.language,
-      }));
+      }), !!c.vip);
       send(c, { type: 'hello', countryCode: c.countryCode, flag: flagEmoji(c.countryCode), online: clients.size });
       send(c, { type: 'vip-status', vip: !!c.vip, expiresAt: c.vip ? c.vip.exp : null, username: c.username || null, theme: c.profile.theme });
       joinQueue(c);
     } else if (m.type === 'country-update') {
-      c.countryCode = await resolveCountry(req, m.signals);
+      const sess2 = accountFromSession(m.sessionToken);
+      const vip2 = c.vip || vipFromToken(m.vipToken) || (sess2 ? accountVip(sess2.acc) : null);
+      c.countryCode = await resolveCountry(req, m.signals, !!vip2);
       send(c, { type: 'hello', countryCode: c.countryCode, flag: flagEmoji(c.countryCode), online: clients.size });
     } else if (m.type === 'cancel') {
       queue = queue.filter((x) => x !== c); broadcastStats();
